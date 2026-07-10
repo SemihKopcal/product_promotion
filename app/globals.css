@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    background-image:
+      radial-gradient(48rem 40rem at 12% -8%, rgba(242, 106, 33, 0.08), transparent 60%),
+      radial-gradient(46rem 38rem at 92% 2%, rgba(27, 135, 201, 0.08), transparent 58%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef4f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cdd9e4;
+    border-radius: 9999px;
+    border: 3px solid #eef4f9;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1b87c9;
+  }
+
+  /* Respect reduced-motion — health audience, WCAG */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes aurora-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer utilities {
+  /* Light frosted glass */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(27, 42, 58, 0.06);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(27, 42, 58, 0.08);
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(100deg, #fb8a45 0%, #f26a21 45%, #e1500c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-sky {
+    background: linear-gradient(100deg, #3ca3dd 0%, #1b87c9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .dotted-grid {
+    background-image: radial-gradient(
+      rgba(27, 42, 58, 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
