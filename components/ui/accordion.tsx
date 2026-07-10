@@ -24,9 +24,9 @@ export function Accordion({ items }: { items: AccordionItemData[] }) {
           <div
             key={item.question}
             className={cn(
-              "overflow-hidden rounded-2xl border bg-white transition-colors duration-300",
+              "overflow-hidden rounded-2xl border bg-card transition-colors duration-300",
               isOpen
-                ? "border-brand-200 shadow-soft"
+                ? "border-brand-200 dark:border-brand-500/30 shadow-soft"
                 : "border-ink/[0.07] shadow-ring"
             )}
           >
@@ -38,7 +38,7 @@ export function Accordion({ items }: { items: AccordionItemData[] }) {
               <span
                 className={cn(
                   "text-base font-semibold transition-colors md:text-lg",
-                  isOpen ? "text-brand-600" : "text-ink"
+                  isOpen ? "text-brand-600 dark:text-brand-300" : "text-ink"
                 )}
               >
                 {item.question}
@@ -49,7 +49,7 @@ export function Accordion({ items }: { items: AccordionItemData[] }) {
                 className={cn(
                   "grid size-8 shrink-0 place-items-center rounded-full border transition-colors",
                   isOpen
-                    ? "border-brand-300 bg-brand-50 text-brand-600"
+                    ? "border-brand-300 dark:border-brand-500/40 bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-300 dark:bg-brand-500/15 dark:text-brand-300"
                     : "border-ink/10 text-ink-muted"
                 )}
               >

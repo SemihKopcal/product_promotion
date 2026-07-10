@@ -57,7 +57,7 @@ export function Ritual() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex flex-col items-center rounded-3xl border border-ink/[0.07] bg-white p-8 text-center shadow-soft"
+                className="relative flex flex-col items-center rounded-3xl border border-ink/[0.07] bg-card p-8 text-center shadow-soft"
               >
                 <span className="relative z-10 grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white shadow-cool">
                   <Icon className="size-7" />

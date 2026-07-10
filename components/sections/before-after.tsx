@@ -42,9 +42,9 @@ function AfterSkin() {
         }}
       />
       {/* dewy highlights */}
-      <div className="absolute left-[22%] top-[26%] h-24 w-24 rounded-full bg-white/50 blur-2xl" />
-      <div className="absolute right-[26%] bottom-[24%] h-16 w-16 rounded-full bg-white/40 blur-xl" />
-      <div className="absolute left-1/2 top-1/3 h-3 w-3 rounded-full bg-white/80 blur-[2px]" />
+      <div className="absolute left-[22%] top-[26%] h-24 w-24 rounded-full bg-card/50 blur-2xl" />
+      <div className="absolute right-[26%] bottom-[24%] h-16 w-16 rounded-full bg-card/40 blur-xl" />
+      <div className="absolute left-1/2 top-1/3 h-3 w-3 rounded-full bg-card/80 blur-[2px]" />
       <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_40%,rgba(255,255,255,0.25),transparent)]" />
     </div>
   );
@@ -104,7 +104,7 @@ export function BeforeAfter() {
               "4. haftada dengelenmiş, sağlıklı görünüm",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 text-ink-soft">
-                <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600">
+                <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-brand-100 dark:bg-brand-500/20 text-brand-600 dark:text-brand-300">
                   <span className="size-1.5 rounded-full bg-brand-600" />
                 </span>
                 {t}
@@ -131,13 +131,13 @@ function StatCard({
   tint: "brand" | "sky";
 }) {
   return (
-    <div className="rounded-2xl border border-ink/[0.07] bg-white p-5 shadow-ring">
+    <div className="rounded-2xl border border-ink/[0.07] bg-card p-5 shadow-ring">
       <span
         className={
           "inline-grid size-10 place-items-center rounded-xl " +
           (tint === "brand"
-            ? "bg-brand-50 text-brand-600"
-            : "bg-sky-50 text-sky-600")
+            ? "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
+            : "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300")
         }
       >
         {icon}

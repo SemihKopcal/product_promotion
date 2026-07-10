@@ -59,7 +59,7 @@ export function Wordmark({
         <span className="text-gradient-sky">zon</span>
       </span>
       {showBy && (
-        <span className="text-sm font-medium text-sky-600">by omnigen</span>
+        <span className="text-sm font-medium text-sky-600 dark:text-sky-300">by omnigen</span>
       )}
     </span>
   );

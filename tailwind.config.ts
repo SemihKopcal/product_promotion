@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -37,18 +38,63 @@ const config: Config = {
           800: "#0E4970",
           900: "#103E5E",
         },
-        // Neutral ink / paper
-        ink: {
-          DEFAULT: "#1B2A3A",
-          soft: "#4A5B6E",
-          muted: "#7B8A9A",
+        // Device signal — the Hilotherm unit's warm yellow, used as a
+        // sparing "active cooling / temperature" accent on the device page.
+        signal: {
+          DEFAULT: "#F5C518",
+          50: "#FEF9E6",
+          100: "#FDF0BF",
+          400: "#FFD23F",
+          500: "#F5C518",
+          600: "#D9A400",
+          700: "#A67C00",
         },
-        paper: "#FFFFFF",
-        cloud: "#F5F9FC",
+        // Cool steel for medical-tech surfaces
+        steel: {
+          50: "#F4F7FA",
+          100: "#E7EDF3",
+          200: "#D2DCE6",
+          300: "#AEBDCC",
+          400: "#7E90A3",
+          500: "#5A6B7E",
+        },
+        // Omnivia — the 3rd product's own habitat palette (scoped to .omnivia,
+        // flips light<->dark: apothecary paper by day, bioluminescent forest by night).
+        ov: {
+          bg: "rgb(var(--ov-bg) / <alpha-value>)",
+          surface: "rgb(var(--ov-surface) / <alpha-value>)",
+          ink: "rgb(var(--ov-ink) / <alpha-value>)",
+          muted: "rgb(var(--ov-muted) / <alpha-value>)",
+          lime: "rgb(var(--ov-lime) / <alpha-value>)",
+          jade: "rgb(var(--ov-jade) / <alpha-value>)",
+          plasma: "rgb(var(--ov-plasma) / <alpha-value>)",
+          inkblock: "rgb(var(--ov-inkblock) / <alpha-value>)",
+          limetext: "rgb(var(--ov-limetext) / <alpha-value>)",
+        },
+        // Neutral ink / paper — CSS-variable driven so they flip with theme.
+        ink: {
+          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
+          soft: "rgb(var(--ink-soft) / <alpha-value>)",
+          muted: "rgb(var(--ink-muted) / <alpha-value>)",
+        },
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        cloud: "rgb(var(--cloud) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        // shadcn-style semantic aliases (used by imported 21st.dev components)
+        background: "rgb(var(--paper) / <alpha-value>)",
+        foreground: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--cloud) / <alpha-value>)",
+        "muted-foreground": "rgb(var(--ink-muted) / <alpha-value>)",
+        border: "rgb(var(--ink) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-noto)", "system-ui", "sans-serif"],
         display: ["var(--font-figtree)", "var(--font-noto)", "sans-serif"],
+        // Omnivia's four voices
+        "ov-display": ["var(--font-fraunces)", "Georgia", "serif"],
+        "ov-grotesk": ["var(--font-anton)", "Impact", "sans-serif"],
+        "ov-body": ["var(--font-manrope)", "system-ui", "sans-serif"],
+        "ov-mono": ["var(--font-jbmono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
         soft: "0 10px 40px -12px rgba(27, 42, 58, 0.12)",

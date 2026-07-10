@@ -3,6 +3,40 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme (default) */
+  :root {
+    --paper: 255 255 255;
+    --cloud: 245 249 252;
+    --card: 255 255 255;
+    --ink: 27 42 58;
+    --ink-soft: 74 91 110;
+    --ink-muted: 123 138 154;
+
+    --glass-bg: 255 255 255;
+    --glass-alpha: 0.72;
+    --glass-border: 27 42 58;
+    --glass-border-alpha: 0.06;
+
+    color-scheme: light;
+  }
+
+  /* Dark theme — deep navy */
+  .dark {
+    --paper: 6 14 26;
+    --cloud: 10 19 33;
+    --card: 15 26 43;
+    --ink: 233 240 248;
+    --ink-soft: 168 183 200;
+    --ink-muted: 120 137 158;
+
+    --glass-bg: 15 26 43;
+    --glass-alpha: 0.6;
+    --glass-border: 233 240 248;
+    --glass-border-alpha: 0.1;
+
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -15,10 +49,20 @@
       radial-gradient(48rem 40rem at 12% -8%, rgba(242, 106, 33, 0.08), transparent 60%),
       radial-gradient(46rem 38rem at 92% 2%, rgba(27, 135, 201, 0.08), transparent 58%);
     background-attachment: fixed;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(48rem 40rem at 12% -8%, rgba(242, 106, 33, 0.10), transparent 60%),
+      radial-gradient(46rem 38rem at 92% 2%, rgba(27, 135, 201, 0.14), transparent 58%);
   }
 
   ::selection {
-    @apply bg-brand-100 text-brand-700;
+    @apply bg-brand-500/25 text-brand-600;
+  }
+  .dark ::selection {
+    @apply bg-sky-500/30 text-sky-200;
   }
 
   ::-webkit-scrollbar {
@@ -26,18 +70,20 @@
     height: 11px;
   }
   ::-webkit-scrollbar-track {
-    background: #eef4f9;
+    background: rgb(var(--cloud));
   }
   ::-webkit-scrollbar-thumb {
     background: #cdd9e4;
     border-radius: 9999px;
-    border: 3px solid #eef4f9;
+    border: 3px solid rgb(var(--cloud));
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #2a3c56;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #1b87c9;
   }
 
-  /* Respect reduced-motion — health audience, WCAG */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -48,6 +94,88 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* ============================================================
+   OMNIVIA — 3rd product's scoped habitat palette.
+   Same .dark switch, but the material logic flips:
+   LIGHT = apothecary broadsheet (bone paper, forest ink).
+   DARK  = bioluminescent forest (forest-night, neon lime/plasma).
+   ============================================================ */
+.omnivia {
+  --ov-bg: 241 237 224;
+  --ov-surface: 250 247 238;
+  --ov-ink: 16 22 16;
+  --ov-muted: 89 96 83;
+  --ov-lime: 169 232 52;
+  --ov-jade: 14 59 44;
+  --ov-plasma: 198 60 123;
+  --ov-inkblock: 16 22 16;
+  --ov-limetext: 44 122 10;
+
+  background-color: rgb(var(--ov-bg));
+  color: rgb(var(--ov-ink));
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.dark .omnivia {
+  --ov-bg: 10 17 12;
+  --ov-surface: 17 28 19;
+  --ov-ink: 239 235 221;
+  --ov-muted: 131 142 124;
+  --ov-lime: 198 255 61;
+  --ov-jade: 55 178 131;
+  --ov-plasma: 240 85 154;
+  --ov-inkblock: 5 10 6;
+  --ov-limetext: 198 255 61;
+}
+
+@layer utilities {
+  /* Lime highlighter behind text — the apothecary "marker" motif. */
+  .ov-highlight {
+    background-image: linear-gradient(
+      rgb(var(--ov-lime) / 0.9),
+      rgb(var(--ov-lime) / 0.9)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 42%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 0.05em;
+  }
+  .dark .ov-highlight {
+    color: #0a110c;
+    background-size: 100% 100%;
+    background-position: 0 0;
+    border-radius: 0.1em;
+  }
+
+  /* Fine paper/canopy texture wash. */
+  .ov-grain {
+    background-image: radial-gradient(
+      rgb(var(--ov-ink) / 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .ov-glow-lime {
+    box-shadow: 0 0 0 1px rgb(var(--ov-lime) / 0.4),
+      0 0 40px -8px rgb(var(--ov-lime) / 0.5);
+  }
+}
+
+/* Theme-aware shadows: on dark surfaces a dark drop-shadow is invisible,
+   so deepen it and add a hairline top highlight for card separation. */
+.dark .shadow-soft {
+  box-shadow: 0 14px 44px -18px rgba(0, 0, 0, 0.75);
+}
+.dark .shadow-soft-lg {
+  box-shadow: 0 28px 80px -28px rgba(0, 0, 0, 0.85);
+}
+.dark .shadow-ring {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 @keyframes aurora-pan {
@@ -63,19 +191,19 @@
 }
 
 @layer utilities {
-  /* Light frosted glass */
+  /* Theme-aware frosted glass */
   .glass {
-    background: rgba(255, 255, 255, 0.72);
+    background: rgb(var(--glass-bg) / var(--glass-alpha));
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(27, 42, 58, 0.06);
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
   }
 
   .glass-strong {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgb(var(--glass-bg) / calc(var(--glass-alpha) + 0.16));
     backdrop-filter: blur(22px) saturate(150%);
     -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid rgba(27, 42, 58, 0.08);
+    border: 1px solid rgb(var(--glass-border) / calc(var(--glass-border-alpha) + 0.02));
   }
 
   .text-gradient-brand {
@@ -93,10 +221,21 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
+  .dark .text-gradient-sky {
+    background: linear-gradient(100deg, #70efff 0%, #38bdf8 60%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-glow-ice {
+    text-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+  }
 
   .dotted-grid {
     background-image: radial-gradient(
-      rgba(27, 42, 58, 0.06) 1px,
+      rgb(var(--ink) / 0.06) 1px,
       transparent 1px
     );
     background-size: 26px 26px;

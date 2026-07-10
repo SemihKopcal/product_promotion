@@ -60,7 +60,7 @@ export function AnimatedTestimonials({
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0 origin-bottom"
               >
-                <div className="flex h-full w-full flex-col items-center justify-center rounded-[2rem] border border-ink/[0.07] bg-gradient-to-br from-brand-50 via-white to-sky-50 shadow-soft-lg">
+                <div className="flex h-full w-full flex-col items-center justify-center rounded-[2rem] border border-ink/[0.07] bg-gradient-to-br from-brand-50 via-card to-sky-50 dark:from-brand-500/10 dark:via-card dark:to-sky-500/10 shadow-soft-lg">
                   <span className="grid size-24 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 font-display text-4xl font-extrabold text-white shadow-warm">
                     {t.name.charAt(0)}
                   </span>
@@ -100,14 +100,14 @@ export function AnimatedTestimonials({
           <button
             onClick={prev}
             aria-label="Önceki"
-            className="grid size-11 cursor-pointer place-items-center rounded-full border border-ink/10 bg-white text-ink shadow-ring transition-colors hover:border-brand-300 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+            className="grid size-11 cursor-pointer place-items-center rounded-full border border-ink/10 bg-card text-ink shadow-ring transition-colors hover:border-brand-300 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             <ArrowLeft className="size-4" />
           </button>
           <button
             onClick={next}
             aria-label="Sonraki"
-            className="grid size-11 cursor-pointer place-items-center rounded-full border border-ink/10 bg-white text-ink shadow-ring transition-colors hover:border-brand-300 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+            className="grid size-11 cursor-pointer place-items-center rounded-full border border-ink/10 bg-card text-ink shadow-ring transition-colors hover:border-brand-300 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             <ArrowRight className="size-4" />
           </button>

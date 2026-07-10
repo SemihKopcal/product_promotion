@@ -22,12 +22,12 @@ export function CtaFooter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2.5rem] border border-ink/[0.07] bg-gradient-to-br from-brand-50 via-white to-sky-50 shadow-soft-lg"
+          className="relative overflow-hidden rounded-[2.5rem] border border-ink/[0.07] bg-gradient-to-br from-brand-50 via-card to-sky-50 dark:from-brand-500/10 dark:via-card dark:to-sky-500/10 shadow-soft-lg"
         >
           <div className="dotted-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_30%,#000,transparent)]" />
           <div className="relative grid grid-cols-1 items-center gap-8 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-500/30 bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-300">
                 Bugün başla
               </span>
               <h2 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] text-ink md:text-5xl">
@@ -56,7 +56,7 @@ export function CtaFooter() {
                   const Icon = p.icon;
                   return (
                     <div key={p.label} className="flex items-center gap-2.5">
-                      <span className="grid size-9 place-items-center rounded-xl bg-white text-sky-600 shadow-ring">
+                      <span className="grid size-9 place-items-center rounded-xl bg-card text-sky-600 dark:text-sky-300 shadow-ring">
                         <Icon className="size-4" />
                       </span>
                       <div className="leading-tight">
@@ -72,13 +72,13 @@ export function CtaFooter() {
             </div>
 
             <div className="relative">
-              <div className="absolute inset-6 rounded-3xl bg-white/60 shadow-soft" />
+              <div className="absolute inset-6 rounded-3xl bg-card/60 shadow-soft" />
               <Image
                 src="/assets/urun.jpeg"
                 alt="Omnizon 100 ml"
                 width={520}
                 height={480}
-                className="relative mx-auto h-auto w-full max-w-xs animate-float object-contain [mix-blend-mode:multiply]"
+                className="relative mx-auto h-auto w-full max-w-xs animate-float object-contain [mix-blend-mode:multiply] dark:[mix-blend-mode:normal]"
               />
             </div>
           </div>

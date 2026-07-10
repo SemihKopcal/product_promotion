@@ -57,7 +57,7 @@ export function CompareSlider({
     >
       {/* after (base, full) */}
       <div className="absolute inset-0">{after}</div>
-      <span className="absolute right-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-sky-600 shadow-ring backdrop-blur">
+      <span className="absolute right-4 top-4 rounded-full bg-card/85 px-3 py-1 text-xs font-semibold text-sky-600 dark:text-sky-300 shadow-ring backdrop-blur">
         {afterLabel}
       </span>
 
@@ -67,14 +67,14 @@ export function CompareSlider({
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       >
         {before}
-        <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-ink-soft shadow-ring backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-card/85 px-3 py-1 text-xs font-semibold text-ink-soft shadow-ring backdrop-blur">
           {beforeLabel}
         </span>
       </div>
 
       {/* handle */}
       <div
-        className="absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(27,42,58,0.1)]"
+        className="absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-card shadow-[0_0_0_1px_rgba(27,42,58,0.1)]"
         style={{ left: `${pos}%` }}
       >
         <button
@@ -86,7 +86,7 @@ export function CompareSlider({
             if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 4));
           }}
           aria-label="Karşılaştırma çubuğunu kaydır"
-          className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border border-ink/10 bg-white text-ink shadow-soft transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border border-ink/10 bg-card text-ink shadow-soft transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         >
           <GripVertical className="size-5" />
         </button>

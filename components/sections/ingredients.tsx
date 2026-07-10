@@ -52,7 +52,7 @@ export function Ingredients() {
               alt="Omnizon içeriği — dermatolojik nemlendirici krem"
               width={720}
               height={680}
-              className="relative mx-auto h-auto w-full max-w-md object-contain [mix-blend-mode:multiply]"
+              className="relative mx-auto h-auto w-full max-w-md object-contain [mix-blend-mode:multiply] dark:[mix-blend-mode:normal]"
             />
           </div>
           {/* floating pct */}
@@ -95,13 +95,13 @@ export function Ingredients() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="group rounded-2xl border border-ink/[0.07] bg-white p-5 shadow-ring transition-shadow duration-300 hover:shadow-soft"
+                  className="group rounded-2xl border border-ink/[0.07] bg-card p-5 shadow-ring transition-shadow duration-300 hover:shadow-soft"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-100">
+                    <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300 transition-colors group-hover:bg-brand-100">
                       <Icon className="size-[18px]" />
                     </span>
-                    <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-600">
+                    <span className="rounded-full bg-sky-50 dark:bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-600 dark:text-sky-300">
                       {ing.role}
                     </span>
                   </div>

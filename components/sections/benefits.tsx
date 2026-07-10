@@ -49,7 +49,7 @@ export function Benefits() {
                 Tek uygulamada kesintisiz nem kilidi
               </p>
               {/* hydration meter */}
-              <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+              <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-sky-100 dark:bg-sky-500/20">
                 <motion.div
                   initial={{ width: 0 }}
                   whileInView={{ width: "92%" }}
@@ -60,7 +60,7 @@ export function Benefits() {
               </div>
               <div className="mt-2 flex justify-between text-xs text-ink-muted">
                 <span>Nem seviyesi</span>
-                <span className="font-semibold text-sky-600">+92%</span>
+                <span className="font-semibold text-sky-600 dark:text-sky-300">+92%</span>
               </div>
             </div>
 
@@ -142,7 +142,7 @@ export function Benefits() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.6 }}
-        className="mt-4 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-ink/[0.07] bg-gradient-to-r from-brand-50 via-white to-sky-50 p-8 md:grid-cols-[1fr_auto] md:p-10"
+        className="mt-4 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-ink/[0.07] bg-gradient-to-r from-brand-50 via-card to-sky-50 dark:from-brand-500/10 dark:via-card dark:to-sky-500/10 p-8 md:grid-cols-[1fr_auto] md:p-10"
       >
         <div>
           <h3 className="font-display text-2xl font-extrabold text-ink md:text-3xl">
@@ -158,7 +158,7 @@ export function Benefits() {
           alt="Omnizon krem tüpü"
           width={280}
           height={280}
-          className="mx-auto h-44 w-auto object-contain [mix-blend-mode:multiply] md:h-52"
+          className="mx-auto h-44 w-auto object-contain [mix-blend-mode:multiply] dark:[mix-blend-mode:normal] md:h-52"
         />
       </motion.div>
     </section>
@@ -177,8 +177,8 @@ function IconBadge({
       className={
         "inline-grid size-11 place-items-center rounded-xl " +
         (tint === "brand"
-          ? "bg-brand-50 text-brand-600"
-          : "bg-sky-50 text-sky-600")
+          ? "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
+          : "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300")
       }
     >
       {children}

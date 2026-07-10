@@ -21,7 +21,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         "bg-gradient-to-r from-brand-400 to-brand-600 text-white shadow-warm hover:shadow-[0_22px_60px_-16px_rgba(242,106,33,0.55)] hover:-translate-y-0.5 focus-visible:ring-brand-400",
       secondary:
-        "bg-white text-ink shadow-soft ring-1 ring-ink/10 hover:ring-sky-300 hover:text-sky-700 hover:-translate-y-0.5 focus-visible:ring-sky-400",
+        "bg-card text-ink shadow-soft ring-1 ring-ink/10 hover:ring-sky-300 hover:text-sky-700 hover:-translate-y-0.5 focus-visible:ring-sky-400",
       ghost:
         "text-ink-soft hover:text-brand-600 focus-visible:ring-brand-300",
     };

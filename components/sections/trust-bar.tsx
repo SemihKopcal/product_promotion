@@ -38,7 +38,7 @@ export function TrustBar() {
           {badges.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-ink/[0.07] bg-white px-5 py-2.5 text-sm font-semibold text-ink-soft shadow-ring"
+              className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-ink/[0.07] bg-card px-5 py-2.5 text-sm font-semibold text-ink-soft shadow-ring"
             >
               <Icon className="size-4 text-sky-500" />
               {label}

@@ -46,9 +46,18 @@ export function Hero() {
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="relative flex min-h-screen items-center overflow-hidden pt-28"
+      className="relative flex min-h-screen items-center overflow-hidden pt-36"
     >
-      <AuroraBackground />
+      {/* 21st.dev animated Aurora backdrop, tinted to the brand (warm peach + sky) */}
+      <AuroraBackground
+        variant="custom"
+        colors={["hsla(24, 92%, 58%, 0.30)", "hsla(200, 82%, 60%, 0.22)", "transparent"]}
+        speed={0.5}
+        blobCount={4}
+        className="absolute inset-0 -z-0"
+      />
+      <div className="dotted-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(80%_70%_at_50%_0%,#000,transparent)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-paper to-transparent" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-2 lg:gap-6">
         {/* Left — copy */}
@@ -57,7 +66,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sky-600"
+            className="inline-flex items-center gap-2 rounded-full border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-300"
           >
             <ShieldCheck className="size-3.5" />
             Dermatolojik olarak test edildi
@@ -150,7 +159,7 @@ export function Hero() {
                 width={900}
                 height={820}
                 priority
-                className="mx-auto h-auto w-full max-w-lg drop-shadow-[0_30px_40px_rgba(27,42,58,0.15)] [mix-blend-mode:multiply]"
+                className="mx-auto h-auto w-full max-w-lg drop-shadow-[0_30px_40px_rgba(27,42,58,0.15)] [mix-blend-mode:multiply] dark:[mix-blend-mode:normal]"
               />
             </div>
 
@@ -214,8 +223,8 @@ function FloatingChip({
         className={cn(
           "grid size-9 place-items-center rounded-xl",
           tint === "brand"
-            ? "bg-brand-50 text-brand-600"
-            : "bg-sky-50 text-sky-600"
+            ? "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
+            : "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300"
         )}
       >
         {icon}

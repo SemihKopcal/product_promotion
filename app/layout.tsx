@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Noto_Sans } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 // Figtree — friendly, clean, healthcare-grade display face.
 const figtree = Figtree({
@@ -19,21 +20,20 @@ const notoSans = Noto_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Omnizon by Omnigen — Yenileyici & Nemlendirici Cilt Kremi",
+  title: "Omnigen — Sağlık ve Bakım Çözümleri",
   description:
-    "Omnizon, cilt bariyerini normalize eden ve yenileyen nemlendirici bakım kremi. Dermatolojik olarak test edilmiş, topikal kullanım için 100 ml.",
+    "Omnigen ürün ailesi: Omnizon yenileyici cilt kremi ve Hilotherm soğutma terapi cihazı. İncelemek istediğiniz ürünü seçin.",
   keywords: [
-    "omnizon",
     "omnigen",
-    "nemlendirici krem",
+    "omnizon",
+    "hilotherm",
     "cilt bakımı",
-    "cilt yenileme",
-    "dermatolojik",
-    "moisturizing cream",
+    "soğutma terapisi",
+    "medikal cihaz",
   ],
   openGraph: {
-    title: "Omnizon by Omnigen",
-    description: "Cildini normalize et, bariyerini yenile.",
+    title: "Omnigen — Sağlık ve Bakım Çözümleri",
+    description: "Omnizon cilt kremi ve Hilotherm soğutma terapi cihazı.",
     type: "website",
   },
 };
@@ -48,9 +48,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={`${figtree.variable} ${notoSans.variable}`}>
+    <html
+      lang="tr"
+      className={`${figtree.variable} ${notoSans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen overflow-x-hidden font-sans">
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
